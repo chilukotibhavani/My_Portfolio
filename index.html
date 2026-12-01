@@ -3,361 +3,368 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bhavani Chilukoti — Software Engineer</title>
-<meta name="description" content="Bhavani Chilukoti — Software Engineer building frontend architecture, animation systems and real-time applications with React, .NET, Blazor and Svelte.">
+<title>Bhavani Chilukoti — UI/UX Developer</title>
+<meta name="description" content="Bhavani Chilukoti — UI/UX developer who designs in Figma and builds in React, Blazor and Svelte. Interactive learning products, animation editors and classroom games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#12141A;
-    --panel:#181B23;
-    --panel-2:#1E212B;
-    --line:#2B2F3B;
-    --text:#EDEEF2;
-    --text-muted:#8B909C;
-    --accent:#5EE6C6;
-    --accent-soft:#5EE6C633;
-    --accent-warm:#F2B84B;
-    --maxw:1120px;
+    --paper:#F2F3F8;
+    --card:#FFFFFF;
+    --ink:#1C1B33;
+    --ink-soft:#575A73;
+    --line:#D9DBE8;
+    --blue:#4F46FF;
+    --blue-soft:#E7E6FF;
+    --coral:#FF6A55;
+    --maxw:1100px;
   }
-
   *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;scroll-padding-top:80px;}
   body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',system-ui,sans-serif;
-    font-size:16px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
+    background:var(--paper);color:var(--ink);
+    font-family:'DM Sans',system-ui,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3,h4{
-    font-family:'Space Grotesk',system-ui,sans-serif;
-    font-weight:600;
-    letter-spacing:-0.01em;
-    line-height:1.15;
-  }
+  h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08;letter-spacing:-0.02em;}
   a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
   ul{list-style:none;}
-  section{padding:96px 24px;}
+  section{padding:104px 24px;}
   .wrap{max-width:var(--maxw);margin:0 auto;}
-  .prose{max-width:640px;}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px;}
 
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
   }
 
   /* ---------- Nav ---------- */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(18,20,26,0.86);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  nav{
-    max-width:var(--maxw);margin:0 auto;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:18px 24px;
-  }
-  .mark{
-    font-family:'Space Grotesk';font-weight:700;font-size:1.05rem;
-    display:flex;align-items:center;gap:10px;
-  }
-  .mark-dot{
-    width:10px;height:10px;border-radius:50%;
-    background:var(--accent);
-    box-shadow:0 0 0 3px var(--accent-soft);
-  }
-  .nav-links{display:flex;gap:32px;}
-  .nav-links a{
-    font-size:0.92rem;color:var(--text-muted);
-    padding:4px 2px;border-bottom:1px solid transparent;
-    transition:color .15s ease, border-color .15s ease;
-  }
-  .nav-links a:hover, .nav-links a.active{color:var(--text);border-color:var(--accent);}
-  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:6px;color:var(--text);padding:8px 10px;font-size:1rem;}
-
-  @media (max-width:760px){
-    .nav-links{
-      position:fixed;inset:64px 0 auto 0;
-      background:var(--panel);
-      flex-direction:column;gap:0;
-      border-bottom:1px solid var(--line);
-      transform:translateY(-8px);opacity:0;pointer-events:none;
-      transition:transform .18s ease, opacity .18s ease;
-    }
+  header{position:sticky;top:0;z-index:50;background:rgba(242,243,248,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .mark{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px;}
+  .mark-sq{width:14px;height:14px;background:var(--blue);border-radius:3px;transform:rotate(12deg);}
+  .nav-links{display:flex;gap:30px;align-items:center;}
+  .nav-links a{font-size:.95rem;color:var(--ink-soft);padding:4px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;}
+  .nav-links a:hover,.nav-links a.active{color:var(--ink);border-color:var(--blue);}
+  .nav-links a.nav-cta{background:var(--ink);color:#fff;padding:9px 18px;border-radius:8px;border:none;}
+  .nav-links a.nav-cta:hover{background:var(--blue);}
+  .nav-toggle{display:none;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 12px;font-size:1rem;cursor:pointer;}
+  @media (max-width:800px){
+    .nav-links{position:fixed;inset:62px 0 auto 0;background:var(--card);flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:transform .18s,opacity .18s;}
     .nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto;}
-    .nav-links a{padding:16px 24px;border-bottom:1px solid var(--line);width:100%;}
+    .nav-links a{padding:16px 24px;border-bottom:1px solid var(--line);}
+    .nav-links a.nav-cta{border-radius:0;}
     .nav-toggle{display:block;}
   }
 
-  /* ---------- Hero ---------- */
-  .hero{padding:88px 24px 0;}
-  .hero-grid{
-    max-width:var(--maxw);margin:0 auto;
-    display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;
+  /* ---------- Hero: the headline sits on a design canvas ---------- */
+  .hero{padding:96px 24px 40px;}
+  .canvas{
+    max-width:var(--maxw);margin:0 auto;position:relative;
+    background:
+      radial-gradient(circle at 1px 1px,#C9CCE0 1px,transparent 1.4px) 0 0/24px 24px;
+    border:1px solid var(--line);border-radius:18px;
+    padding:72px 56px 64px;
   }
-  .eyebrow-role{
-    display:inline-flex;align-items:center;gap:8px;
-    color:var(--accent);font-size:0.95rem;font-weight:500;
-    margin-bottom:18px;
+  .frame-name{position:absolute;top:18px;left:56px;font-size:.82rem;color:var(--ink-soft);}
+  .selection{
+    position:relative;display:inline-block;max-width:860px;
+    padding:20px 28px 24px;
+    border:2px solid var(--blue);
+    animation:select .7s .2s both cubic-bezier(.2,.8,.2,1);
   }
-  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);}
-  .hero p.tagline{
-    color:var(--text-muted);font-size:1.08rem;max-width:520px;margin-top:20px;
+  .selection .h{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--blue);}
+  .h.tl{top:-7px;left:-7px;}.h.tr{top:-7px;right:-7px;}.h.bl{bottom:-7px;left:-7px;}.h.br{bottom:-7px;right:-7px;}
+  .selection .size-tag{
+    position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);
+    background:var(--blue);color:#fff;font-size:.78rem;padding:3px 10px;border-radius:5px;white-space:nowrap;
   }
-  .hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
-  .btn{
-    font-family:'Inter';font-weight:600;font-size:0.92rem;
-    padding:12px 22px;border-radius:999px;
-    border:1px solid var(--line);
-    transition:border-color .15s ease, background .15s ease;
+  @keyframes select{from{clip-path:inset(0 100% 100% 0);opacity:0;}to{clip-path:inset(-20px);opacity:1;}}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:800;}
+  .hero-sub{max-width:560px;color:var(--ink-soft);font-size:1.12rem;margin-top:56px;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;}
+  .btn{font-weight:700;font-size:.97rem;padding:13px 24px;border-radius:10px;border:2px solid var(--ink);transition:background .15s,color .15s,border-color .15s;display:inline-block;}
+  .btn-solid{background:var(--ink);color:#fff;}
+  .btn-solid:hover{background:var(--blue);border-color:var(--blue);}
+  .btn-line:hover{background:var(--ink);color:#fff;}
+  .cursor-tag{
+    position:absolute;right:56px;bottom:48px;display:flex;align-items:flex-start;gap:4px;
   }
-  .btn-primary{background:var(--accent);color:#0B1310;border-color:var(--accent);}
-  .btn-primary:hover{background:#79eeD4;}
-  .btn-ghost{color:var(--text);}
-  .btn-ghost:hover{border-color:var(--accent);}
-
-  .hero-panel{
-    background:var(--panel);
-    border:1px solid var(--line);
-    padding:28px;
-    position:relative;
-  }
-  .hero-panel .kf-label{font-size:0.8rem;color:var(--text-muted);margin-bottom:14px;}
-  .hero-monogram{
-    width:64px;height:64px;
-    border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;
-    font-family:'Space Grotesk';font-weight:700;font-size:1.4rem;color:var(--accent);
-    margin-bottom:18px;
-  }
-  .hero-panel .stat-row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:0.9rem;}
-  .hero-panel .stat-row span:first-child{color:var(--text-muted);}
-
+  .cursor-tag svg{width:22px;height:22px;fill:var(--coral);}
+  .cursor-tag span{background:var(--coral);color:#fff;font-size:.82rem;font-weight:500;padding:4px 12px;border-radius:0 10px 10px 10px;margin-top:14px;}
   @media (max-width:860px){
-    .hero-grid{grid-template-columns:1fr;}
+    .canvas{padding:64px 22px 40px;}
+    .frame-name{left:22px;}
+    .cursor-tag{position:static;margin-top:28px;}
   }
 
-  /* ---------- Career timeline (signature element) ---------- */
-  .timeline-strip{padding:56px 24px 8px;}
-  .timeline-track{
-    max-width:var(--maxw);margin:0 auto;
-    position:relative;
-    display:flex;justify-content:space-between;
-    padding-top:6px;
-  }
-  .timeline-track::before{
-    content:"";position:absolute;top:5px;left:0;right:0;height:1px;
-    background:var(--line);
-  }
-  .timeline-track .tick{
-    position:relative;flex:1;text-align:left;padding-left:0;
-    cursor:pointer;background:none;border:none;color:inherit;font:inherit;
-  }
-  .timeline-track .tick::before{
-    content:"";position:absolute;top:0;left:0;width:11px;height:11px;
-    border-radius:50%;background:var(--panel);border:2px solid var(--line);
-    transform:translate(-50%,0);
-  }
-  .timeline-track .tick.is-now::before{border-color:var(--accent);background:var(--accent);}
-  .tick .tk-year{display:block;font-size:0.8rem;color:var(--text-muted);margin-top:16px;}
-  .tick .tk-label{display:block;font-size:0.92rem;font-weight:500;margin-top:2px;}
-  .tick:hover .tk-label{color:var(--accent);}
-
-  @media (max-width:700px){
-    .timeline-track{flex-direction:column;gap:22px;}
-    .timeline-track::before{display:none;}
-    .timeline-track .tick::before{transform:translate(0,4px);}
-    .tick{padding-left:22px;}
-    .tk-year{margin-top:0 !important;}
-  }
+  .facts{max-width:var(--maxw);margin:28px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;}
+  .fact b{display:block;font-family:'Bricolage Grotesque';font-size:1.05rem;}
+  .fact span{font-size:.9rem;color:var(--ink-soft);}
+  @media (max-width:860px){.facts{grid-template-columns:1fr 1fr;}}
 
   /* ---------- Section heads ---------- */
-  .section-head{margin-bottom:44px;}
-  .section-head h2{font-size:1.9rem;}
-  .section-head p{color:var(--text-muted);margin-top:10px;max-width:560px;}
+  .section-head{margin-bottom:48px;}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:800;}
+  .section-head p{color:var(--ink-soft);margin-top:12px;max-width:560px;}
 
-  /* ---------- About ---------- */
-  #about .prose p{color:var(--text-muted);font-size:1.05rem;}
-  #about .prose p + p{margin-top:16px;}
-  .about-grid{display:grid;grid-template-columns:1fr 320px;gap:56px;align-items:start;}
-  .about-panel{border:1px solid var(--line);background:var(--panel);padding:26px;}
-  .about-panel h4{font-size:0.95rem;margin-bottom:18px;}
-  .about-panel .focus-item{padding:14px 0;border-top:1px solid var(--line);}
-  .about-panel .focus-item:first-of-type{border-top:none;}
-  .about-panel .focus-item .fi-title{font-size:0.94rem;font-weight:500;}
-  .about-panel .focus-item .fi-sub{font-size:0.85rem;color:var(--text-muted);margin-top:3px;}
-  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  /* ---------- Work ---------- */
+  .work-list{display:grid;gap:28px;}
+  .work{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;
+  }
+  .work:nth-child(even){grid-template-columns:1fr 1.1fr;}
+  .work:nth-child(even) .work-art{order:2;}
+  .work-art{background:var(--blue-soft);min-height:260px;padding:28px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .work-art .frame-name{left:20px;top:14px;}
+  .work-body{padding:36px;}
+  .work-body h3{font-size:1.5rem;font-weight:700;}
+  .work-body .role{color:var(--blue);font-weight:500;font-size:.95rem;margin:6px 0 14px;}
+  .work-body p{color:var(--ink-soft);font-size:.98rem;}
+  .work-body ul{margin-top:14px;display:grid;gap:8px;}
+  .work-body li{color:var(--ink-soft);font-size:.95rem;padding-left:18px;position:relative;}
+  .work-body li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;background:var(--coral);border-radius:2px;}
+  .work-links{margin-top:22px;display:flex;gap:18px;flex-wrap:wrap;}
+  .text-link{font-weight:700;color:var(--blue);border-bottom:2px solid transparent;}
+  .text-link:hover{border-color:var(--blue);}
+  @media (max-width:820px){
+    .work,.work:nth-child(even){grid-template-columns:1fr;}
+    .work:nth-child(even) .work-art{order:0;}
+  }
 
-  /* ---------- Skills (layers panel) ---------- */
-  .layers{border-top:1px solid var(--line);}
-  .layer-row{
-    display:grid;grid-template-columns:200px 1fr;gap:24px;
-    padding:22px 0;border-bottom:1px solid var(--line);
-    align-items:baseline;
+  /* work art: tiny UI sketches built from CSS */
+  .sk-timeline{width:100%;max-width:340px;display:grid;gap:10px;}
+  .sk-row{display:flex;align-items:center;gap:10px;}
+  .sk-row i{width:44px;height:10px;background:#B9B6FF;border-radius:4px;}
+  .sk-row em{height:16px;border-radius:5px;background:var(--blue);display:block;}
+  .sk-row:nth-child(2) em{background:var(--coral);}
+  .sk-row:nth-child(3) em{background:#1C1B33;}
+  .sk-game{display:grid;grid-template-columns:repeat(3,64px);gap:10px;}
+  .sk-game b{height:64px;border-radius:12px;background:#fff;border:2px solid var(--blue);}
+  .sk-game b:nth-child(2){background:var(--blue);}
+  .sk-game b:nth-child(5){background:var(--coral);border-color:var(--coral);}
+  .sk-phone{width:116px;height:210px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 10px;display:grid;gap:8px;align-content:start;}
+  .sk-phone b{height:12px;border-radius:4px;background:#B9B6FF;}
+  .sk-phone b:first-child{height:48px;background:var(--blue);border-radius:10px;}
+  .sk-phone b:last-child{background:var(--coral);height:22px;border-radius:8px;}
+
+  /* ---------- Process (a real sequence) ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;}
+  .step{padding:30px 26px;border-right:1px solid var(--line);}
+  .step:last-child{border-right:none;}
+  .step .n{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.9rem;color:var(--blue);}
+  .step h3{font-size:1.1rem;margin:8px 0 8px;}
+  .step p{color:var(--ink-soft);font-size:.95rem;}
+  @media (max-width:860px){
+    .steps{grid-template-columns:1fr 1fr;}
+    .step:nth-child(2){border-right:none;}
+    .step:nth-child(-n+2){border-bottom:1px solid var(--line);}
   }
-  .layer-row h3{font-size:1rem;color:var(--text);}
-  .layer-row .tags{display:flex;flex-wrap:wrap;gap:10px;}
-  .tag{
-    font-size:0.86rem;padding:7px 14px;border-radius:999px;
-    border:1px solid var(--line);color:var(--text-muted);
+  @media (max-width:520px){
+    .steps{grid-template-columns:1fr;}
+    .step{border-right:none;border-bottom:1px solid var(--line);}
+    .step:last-child{border-bottom:none;}
   }
-  .tag.core{border-color:var(--accent);color:var(--accent);}
-  @media (max-width:700px){
-    .layer-row{grid-template-columns:1fr;gap:10px;}
-  }
+
+  /* ---------- Skills ---------- */
+  .skill-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .skill-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;}
+  .skill-box.design{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .skill-box h3{font-size:1.25rem;margin-bottom:18px;}
+  .group + .group{margin-top:20px;}
+  .group h4{font-size:.92rem;font-weight:700;margin-bottom:10px;color:var(--ink-soft);}
+  .design .group h4{color:#B9B6FF;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-size:.88rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);}
+  .design .tag{background:transparent;border-color:#4a4870;color:#fff;}
+  .tag.core{background:var(--blue-soft);border-color:var(--blue-soft);color:var(--blue);font-weight:500;}
+  .design .tag.core{background:var(--blue);border-color:var(--blue);color:#fff;}
+  @media (max-width:820px){.skill-cols{grid-template-columns:1fr;}}
 
   /* ---------- Experience ---------- */
-  .role-card{
-    border:1px solid var(--line);background:var(--panel);
-    padding:32px;
-  }
-  .role-head{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px;}
-  .role-head h3{font-size:1.25rem;}
-  .role-head .role-org{color:var(--accent);font-size:0.98rem;margin-top:4px;}
-  .role-head .role-when{color:var(--text-muted);font-size:0.9rem;white-space:nowrap;}
-  .role-card ul{display:grid;gap:12px;}
-  .role-card li{
-    color:var(--text-muted);font-size:0.98rem;
-    padding-left:18px;position:relative;
-  }
-  .role-card li::before{
-    content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--accent);
-  }
+  .role{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px;}
+  .role-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px;}
+  .role-head h3{font-size:1.4rem;}
+  .role-head .org{color:var(--blue);font-weight:500;margin-top:4px;}
+  .role-head .when{color:var(--ink-soft);font-size:.95rem;}
+  .role ul{display:grid;gap:12px;}
+  .role li{color:var(--ink-soft);font-size:.98rem;padding-left:20px;position:relative;}
+  .role li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;background:var(--blue);border-radius:2px;}
+  .role + .role{margin-top:20px;}
 
-  /* ---------- Projects ---------- */
-  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-  .project-card{
-    border:1px solid var(--line);background:var(--panel);
-    padding:28px;display:flex;flex-direction:column;
-  }
-  .project-card .stack{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px;}
-  .project-card h3{font-size:1.15rem;margin-bottom:6px;}
-  .project-card p.desc{color:var(--text-muted);font-size:0.95rem;margin-bottom:14px;}
-  .project-card ul{display:grid;gap:8px;margin-bottom:20px;flex:1;}
-  .project-card li{color:var(--text-muted);font-size:0.92rem;padding-left:16px;position:relative;}
-  .project-card li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;background:var(--accent-warm);}
-  .project-links{display:flex;gap:16px;margin-top:auto;}
-  .project-links a{font-size:0.9rem;font-weight:600;color:var(--accent);border-bottom:1px solid transparent;}
-  .project-links a:hover{border-color:var(--accent);}
-  @media (max-width:760px){.projects-grid{grid-template-columns:1fr;}}
+  /* ---------- Side projects ---------- */
+  .side-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;flex-direction:column;}
+  .side h3{font-size:1.25rem;}
+  .side .kind{color:var(--ink-soft);font-size:.95rem;margin:4px 0 14px;}
+  .side ul{display:grid;gap:8px;margin:16px 0 20px;flex:1;}
+  .side li{color:var(--ink-soft);font-size:.95rem;padding-left:18px;position:relative;}
+  .side li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;background:var(--coral);border-radius:2px;}
+  @media (max-width:760px){.side-grid{grid-template-columns:1fr;}}
 
   /* ---------- Credentials ---------- */
-  .cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
-  .cred-grid h3{font-size:1.05rem;margin-bottom:16px;}
-  .cred-grid .edu-item{border-top:1px solid var(--line);padding-top:16px;}
-  .cred-grid .edu-item .edu-degree{font-weight:500;}
-  .cred-grid .edu-item .edu-meta{color:var(--text-muted);font-size:0.9rem;margin-top:4px;}
-  .cert-list{display:grid;gap:12px;}
-  .cert-list li{
-    border-top:1px solid var(--line);padding-top:12px;
-    color:var(--text-muted);font-size:0.95rem;
-    display:flex;justify-content:space-between;gap:12px;
-  }
-  .cert-list li span:first-child{color:var(--text);}
-  @media (max-width:700px){.cred-grid{grid-template-columns:1fr;gap:32px;}}
+  .cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .cred{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;}
+  .cred h3{font-size:1.2rem;margin-bottom:16px;}
+  .edu-degree{font-weight:700;}
+  .edu-meta{color:var(--ink-soft);font-size:.95rem;margin-top:4px;}
+  .cert-list{display:grid;gap:0;}
+  .cert-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.97rem;}
+  .cert-list li:first-child{border-top:none;padding-top:0;}
+  .cert-list li span:last-child{color:var(--ink-soft);}
+  @media (max-width:760px){.cred-grid{grid-template-columns:1fr;}}
 
   /* ---------- Contact ---------- */
-  #contact{border-top:1px solid var(--line);}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
-  .contact-list{display:grid;gap:14px;}
-  .contact-list a{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:16px 0;border-bottom:1px solid var(--line);
-    font-size:0.98rem;
-  }
-  .contact-list a span:first-child{color:var(--text-muted);}
-  .contact-list a:hover span:last-child{color:var(--accent);}
-  @media (max-width:700px){.contact-grid{grid-template-columns:1fr;}}
+  #contact{background:var(--ink);color:#fff;border-radius:28px 28px 0 0;}
+  #contact .section-head p{color:#B4B6CC;}
+  .contact-list{max-width:640px;}
+  .contact-list a{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid #3A3957;transition:color .15s;}
+  .contact-list a span:first-child{color:#B4B6CC;}
+  .contact-list a:hover span:last-child{color:var(--coral);}
+  .contact-list a.primary span:last-child{color:var(--coral);font-weight:700;}
+  #contact :focus-visible{outline-color:var(--coral);}
 
-  footer{
-    border-top:1px solid var(--line);
-    padding:28px 24px;color:var(--text-muted);font-size:0.85rem;
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
-  }
+  footer{background:var(--ink);color:#8E90AB;padding:26px 24px;font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:none;}
+  footer .in{max-width:var(--maxw);margin:0 auto;width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
 </style>
 </head>
 <body>
 
 <header>
   <nav>
-    <div class="mark"><span class="mark-dot"></span>Bhavani Chilukoti</div>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <a href="#top" class="mark"><span class="mark-sq"></span>Bhavani Chilukoti</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#side-projects">Side projects</a></li>
       <li><a href="#credentials">Credentials</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Contact me</a></li>
     </ul>
   </nav>
 </header>
 
-<main>
+<main id="top">
 
   <section class="hero">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow-role">Associate Software Engineer, Wise Work — Hue Learn</div>
-        <h1>I build the frontend architecture behind interactive learning products.</h1>
-        <p class="tagline">React, .NET, Blazor and Svelte 5 — from timeline-based animation editors to real-time, config-driven classroom games.</p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">See the projects</a>
-          <a href="#contact" class="btn btn-ghost">Get in touch</a>
-        </div>
+    <div class="canvas">
+      <div class="frame-name">Hero / Desktop</div>
+      <div class="selection">
+        <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
+        <h1>I design interfaces, then build them in code.</h1>
+        <span class="size-tag">UI/UX developer</span>
       </div>
-      <div class="hero-panel">
-        <div class="hero-monogram">BC</div>
-        <div class="kf-label">Currently building</div>
-        <div class="stat-row"><span>Focus</span><span>Frontend architecture</span></div>
-        <div class="stat-row"><span>Stack</span><span>React · TypeScript · Svelte 5</span></div>
-        <div class="stat-row"><span>Based in</span><span>Bengaluru, India</span></div>
+      <p class="hero-sub">I'm Bhavani. I move features from a Figma frame to a shipped product in React, Blazor and Svelte, with a focus on interactive learning tools, animation editors and classroom games.</p>
+      <div class="hero-cta">
+        <!-- Replace YOUR-USERNAME with your real Behance username -->
+        <a href="https://www.behance.net/YOUR-USERNAME" target="_blank" rel="noopener" class="btn btn-solid">View my Behance</a>
+        <a href="#work" class="btn btn-line">See selected work</a>
       </div>
+      <div class="cursor-tag" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-2 7z"/></svg>
+        <span>Bengaluru, India</span>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>1.3 years</b><span>Full-time plus paid internship</span></div>
+      <div class="fact"><b>Figma to code</b><span>Design and build the same feature</span></div>
+      <div class="fact"><b>React · Blazor · Svelte 5</b><span>TypeScript and .NET</span></div>
+      <div class="fact"><b>Open to relocate</b><span>After the interview process</span></div>
     </div>
   </section>
 
-  <section class="timeline-strip">
-    <div class="timeline-track">
-      <button class="tick" data-target="#credentials"><span class="tk-year">2021–25</span><span class="tk-label">B.Tech, CSE</span></button>
-      <button class="tick" data-target="#experience"><span class="tk-year">Jun 2024</span><span class="tk-label">Software Engineer Intern</span></button>
-      <button class="tick is-now" data-target="#experience"><span class="tk-year">Jun 2025 — Present</span><span class="tk-label">Associate Software Engineer</span></button>
-    </div>
-  </section>
-
-  <section id="about">
+  <section id="work">
     <div class="wrap">
       <div class="section-head">
-        <h2>About</h2>
+        <h2>Selected work</h2>
+        <p>Product work from Hue Learn. Full design files and process are on Behance.</p>
       </div>
-      <div class="about-grid">
-        <div class="prose">
-          <p>I'm a software engineer working across React, .NET, ASP.NET, Blazor, Svelte 5, TypeScript and SQL, building scalable full-stack applications and interactive learning platforms.</p>
-          <p>Most of my recent work sits at the intersection of frontend architecture and real-time systems: migrating C#-based applications to React, building a timeline-based animation editor, and shipping config-driven classroom games that run inside an iframe-embedded host application.</p>
-          <p>I care about reusable components, clean architecture and end-to-end delivery — taking a feature from a Figma frame through to a shipped, performant interface.</p>
-        </div>
-        <div class="about-panel">
-          <h4>Where I spend my time</h4>
-          <div class="focus-item">
-            <div class="fi-title">Frontend architecture</div>
-            <div class="fi-sub">React &amp; TypeScript migrations, reusable component systems</div>
+      <div class="work-list">
+
+        <article class="work">
+          <div class="work-art" aria-hidden="true">
+            <div class="frame-name">Editor / Timeline</div>
+            <div class="sk-timeline">
+              <div class="sk-row"><i></i><em style="width:60%"></em></div>
+              <div class="sk-row"><i></i><em style="width:38%;margin-left:22%"></em></div>
+              <div class="sk-row"><i></i><em style="width:50%;margin-left:8%"></em></div>
+            </div>
           </div>
-          <div class="focus-item">
-            <div class="fi-title">Animation systems</div>
-            <div class="fi-sub">Timeline-based editors, layer management, SVG</div>
+          <div class="work-body">
+            <h3>Hue Create animated slide editor</h3>
+            <div class="role">UI design and frontend build</div>
+            <p>A slide editor where teachers animate elements on a timeline without leaving the canvas.</p>
+            <ul>
+              <li>Drag-and-drop, multi-selection and layer management.</li>
+              <li>Timeline animations with rotation, spin-in, flicker and synchronized control across elements.</li>
+              <li>SVG integration, custom effects and undo/redo.</li>
+            </ul>
+            <div class="work-links">
+              <a class="text-link" href="https://www.behance.net/YOUR-USERNAME" target="_blank" rel="noopener">Read the case study</a>
+            </div>
           </div>
-          <div class="focus-item">
-            <div class="fi-title">Real-time &amp; config-driven apps</div>
-            <div class="fi-sub">Svelte 5, SignalR, Supabase-backed content</div>
+        </article>
+
+        <article class="work">
+          <div class="work-art" aria-hidden="true">
+            <div class="frame-name">Game / Board</div>
+            <div class="sk-game"><b></b><b></b><b></b><b></b><b></b><b></b></div>
           </div>
-          <div class="focus-item">
-            <div class="fi-title">Cross-platform delivery</div>
-            <div class="fi-sub">.NET MAUI, Android, responsive web</div>
+          <div class="work-body">
+            <h3>Hue Games classroom games</h3>
+            <div class="role">Interaction design and frontend build</div>
+            <p>Config-driven games that run inside the Hue host app, so one design system covers many variants.</p>
+            <ul>
+              <li>Svelte 5 (Runes) and TypeScript with JSON-based configuration for logic, difficulty and scoring.</li>
+              <li>Supabase-backed content that maps game catalogs to difficulty tiers without extra deployments.</li>
+              <li>Iframe communication with postMessage for lifecycle and progress data.</li>
+            </ul>
+            <div class="work-links">
+              <a class="text-link" href="https://www.behance.net/YOUR-USERNAME" target="_blank" rel="noopener">Read the case study</a>
+            </div>
           </div>
-        </div>
+        </article>
+
+        <article class="work">
+          <div class="work-art" aria-hidden="true">
+            <div class="frame-name">Play / Mobile</div>
+            <div class="sk-phone"><b></b><b style="width:80%"></b><b style="width:60%"></b><b></b></div>
+          </div>
+          <div class="work-body">
+            <h3>Hue Play on Android and mobile web</h3>
+            <div class="role">Mobile-first UI and frontend build</div>
+            <p>A full-screen learning experience that works the same on a phone as on a desktop browser.</p>
+            <ul>
+              <li>Mobile-first layouts and navigation.</li>
+              <li>Authentication flows designed for small screens.</li>
+              <li>Part of the migration of Hue Create and Hue Play from C# apps to React.</li>
+            </ul>
+            <div class="work-links">
+              <a class="text-link" href="https://www.behance.net/YOUR-USERNAME" target="_blank" rel="noopener">Read the case study</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How I work</h2>
+        <p>I own a feature from the first sketch to the shipped interface, so design decisions survive the handoff.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Understand</h3><p>Learn who uses the feature and what they are trying to finish.</p></div>
+        <div class="step"><div class="n">2</div><h3>Design in Figma</h3><p>Wireframes, then high-fidelity frames and a prototype to test the flow.</p></div>
+        <div class="step"><div class="n">3</div><h3>Build</h3><p>Reusable components in React, Blazor or Svelte, matched to the frames.</p></div>
+        <div class="step"><div class="n">4</div><h3>Ship and refine</h3><p>Check it on real screens, fix rough edges and keep it responsive.</p></div>
       </div>
     </div>
   </section>
@@ -366,54 +373,64 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Skills</h2>
-        <p>Grouped the way I actually reach for them — languages, frameworks, data, tooling and the areas I focus on.</p>
+        <p>Design tools on one side, the code I use to build the designs on the other.</p>
       </div>
-      <div class="layers">
-        <div class="layer-row">
-          <h3>Languages</h3>
-          <div class="tags">
-            <span class="tag">C#</span><span class="tag">Java</span><span class="tag">JavaScript</span>
-            <span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">HTML5</span><span class="tag">CSS</span>
-          </div>
-        </div>
-        <div class="layer-row">
-          <h3>Frameworks &amp; tech</h3>
-          <div class="tags">
-            <span class="tag">React</span><span class="tag">.NET</span><span class="tag">ASP.NET</span>
-            <span class="tag">ASP.NET Web API</span><span class="tag">Blazor</span><span class="tag">Svelte 5</span>
-            <span class="tag">SvelteKit</span><span class="tag">.NET MAUI</span><span class="tag">Vite</span>
-            <span class="tag">MudBlazor</span><span class="tag">Radzen</span><span class="tag">SignalR</span>
-          </div>
-        </div>
-        <div class="layer-row">
-          <h3>Databases</h3>
-          <div class="tags">
-            <span class="tag">MongoDB</span><span class="tag">SQL Server</span><span class="tag">Supabase</span>
-          </div>
-        </div>
-        <div class="layer-row">
-          <h3>Tools</h3>
-          <div class="tags">
-            <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Visual Studio</span>
-            <span class="tag">VS Code</span><span class="tag">Postman</span>
-          </div>
-        </div>
-        <div class="layer-row">
+      <div class="skill-cols">
+        <div class="skill-box design">
           <h3>Design</h3>
-          <div class="tags">
-            <span class="tag">Figma</span><span class="tag">Canva</span>
+          <div class="group">
+            <h4>Tools</h4>
+            <div class="tags"><span class="tag core">Figma</span><span class="tag">Canva</span></div>
+          </div>
+          <div class="group">
+            <h4>Practice</h4>
+            <div class="tags">
+              <span class="tag core">UI/UX</span><span class="tag core">Responsive UI</span>
+              <span class="tag">Wireframing</span><span class="tag">Prototyping</span>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Also familiar with</h4>
+            <div class="tags"><span class="tag">Video editing</span><span class="tag">Basic graphic design</span></div>
           </div>
         </div>
-        <div class="layer-row">
-          <h3>Core areas</h3>
-          <div class="tags">
-            <span class="tag core">Full-stack development</span>
-            <span class="tag core">Frontend architecture</span>
-            <span class="tag core">Responsive UI</span>
-            <span class="tag core">Android development</span>
-            <span class="tag core">Real-time applications</span>
-            <span class="tag core">UI/UX</span>
-            <span class="tag core">API integration</span>
+
+        <div class="skill-box">
+          <h3>Development</h3>
+          <div class="group">
+            <h4>Languages</h4>
+            <div class="tags">
+              <span class="tag">HTML5</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+              <span class="tag">TypeScript</span><span class="tag">C#</span><span class="tag">Java</span><span class="tag">SQL</span>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Frameworks and libraries</h4>
+            <div class="tags">
+              <span class="tag core">React</span><span class="tag core">Blazor</span><span class="tag core">Svelte 5</span>
+              <span class="tag">SvelteKit</span><span class="tag">.NET</span><span class="tag">ASP.NET</span>
+              <span class="tag">ASP.NET Web API</span><span class="tag">.NET MAUI</span><span class="tag">Vite</span>
+              <span class="tag">MudBlazor</span><span class="tag">Radzen</span><span class="tag">SignalR</span>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Databases</h4>
+            <div class="tags"><span class="tag">MongoDB</span><span class="tag">SQL Server</span><span class="tag">Supabase</span></div>
+          </div>
+          <div class="group">
+            <h4>Tools</h4>
+            <div class="tags">
+              <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Visual Studio</span>
+              <span class="tag">VS Code</span><span class="tag">Postman</span>
+            </div>
+          </div>
+          <div class="group">
+            <h4>Also</h4>
+            <div class="tags">
+              <span class="tag">Full-stack development</span><span class="tag">Frontend architecture</span>
+              <span class="tag">Android development</span><span class="tag">Real-time applications</span>
+              <span class="tag">API integration</span>
+            </div>
           </div>
         </div>
       </div>
@@ -425,61 +442,64 @@
       <div class="section-head">
         <h2>Experience</h2>
       </div>
-      <div class="role-card">
+
+      <div class="role">
         <div class="role-head">
           <div>
             <h3>Associate Software Engineer</h3>
-            <div class="role-org">Wise Work — Hue Learn, Bengaluru</div>
+            <div class="org">Wise Work, Hue Learn, Bengaluru</div>
           </div>
-          <div class="role-when">June 2025 — Present</div>
+          <div class="when">June 2025 to present</div>
         </div>
         <ul>
           <li>Contributed to the migration of Hue Create and Hue Play from C#-based applications to React, building scalable, responsive frontend components and workflows in React and TypeScript.</li>
           <li>Engineered an animated slide editor for Hue Create with drag-and-drop, multi-selection, layer management, timeline-based animations, SVG integration, custom effects and undo/redo.</li>
           <li>Built a custom timeline-based animation system supporting rotation, spin-in, flicker and synchronized animation control across multiple slide elements.</li>
           <li>Developed config-driven interactive classroom games with Svelte 5 (Runes), TypeScript and JSON-based configuration, so game logic, difficulty and scoring can be reused across variants.</li>
-          <li>Implemented parent-child iframe communication with postMessage for lifecycle management and structured progress/result data exchange between Hue Games and the host application.</li>
+          <li>Implemented parent-child iframe communication with postMessage for lifecycle management and structured progress and result data exchange between Hue Games and the host application.</li>
           <li>Integrated Supabase-backed game configuration and content management, mapping game catalogs to difficulty tiers and gameplay parameters to support new variants without extra deployments.</li>
           <li>Optimized Hue Play for Android and responsive web, implementing mobile-first layouts, navigation, authentication flows and full-screen learning experiences.</li>
         </ul>
       </div>
+
+      <div class="role">
+        <div class="role-head">
+          <div>
+            <h3>Software Engineer Intern</h3>
+            <div class="org">Wise Work, Hue Learn, Bengaluru</div>
+          </div>
+          <div class="when">June 2024 to 2025 (paid internship, converted to full-time)</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="projects">
+  <section id="side-projects">
     <div class="wrap">
       <div class="section-head">
-        <h2>Projects</h2>
-        <p>A couple of things I built outside of work to explore ideas end to end.</p>
+        <h2>Side projects</h2>
+        <p>Two things I built outside of work to explore ideas end to end.</p>
       </div>
-      <div class="projects-grid">
-        <div class="project-card">
+      <div class="side-grid">
+        <div class="side">
           <h3>Griffins Store</h3>
-          <p class="desc">E-commerce platform</p>
-          <div class="stack">
-            <span class="tag">Blazor</span><span class="tag">ASP.NET</span><span class="tag">GSAP</span>
-          </div>
+          <div class="kind">E-commerce platform</div>
+          <div class="tags"><span class="tag">Blazor</span><span class="tag">ASP.NET</span><span class="tag">GSAP</span></div>
           <ul>
             <li>Responsive e-commerce web app with dynamic product listings, category-based browsing and responsive layouts.</li>
             <li>Add-to-cart with real-time UI updates, plus GSAP animation across desktop and mobile.</li>
           </ul>
-          <div class="project-links">
-            <a href="https://github.com/chilukotibhavani/GriffinsStores" target="_blank" rel="noopener">View code</a>
-          </div>
+          <div><a class="text-link" href="https://github.com/chilukotibhavani/GriffinsStores" target="_blank" rel="noopener">View code</a></div>
         </div>
-        <div class="project-card">
+        <div class="side">
           <h3>Sudoku Solver</h3>
-          <p class="desc">Fun Friday activity</p>
-          <div class="stack">
-            <span class="tag">C#</span><span class="tag">MudBlazor</span><span class="tag">.NET</span><span class="tag">SignalR</span>
-          </div>
+          <div class="kind">Fun Friday activity</div>
+          <div class="tags"><span class="tag">C#</span><span class="tag">MudBlazor</span><span class="tag">.NET</span><span class="tag">SignalR</span></div>
           <ul>
             <li>Full-stack Sudoku app with single-player and real-time multiplayer modes using SignalR and RoomHub.</li>
             <li>Dynamic puzzle generation, solution reveal and real-time state sync for room-based multiplayer.</li>
           </ul>
-          <div class="project-links">
-            <a href="https://github.com/chilukotibhavani/Sudoku" target="_blank" rel="noopener">View code</a>
-          </div>
+          <div><a class="text-link" href="https://github.com/chilukotibhavani/Sudoku" target="_blank" rel="noopener">View code</a></div>
         </div>
       </div>
     </div>
@@ -491,14 +511,12 @@
         <h2>Credentials</h2>
       </div>
       <div class="cred-grid">
-        <div>
+        <div class="cred">
           <h3>Education</h3>
-          <div class="edu-item">
-            <div class="edu-degree">Bachelor of Technology, Computer Science and Engineering</div>
-            <div class="edu-meta">Chalapathi Institute of Technology · Nov 2021 — May 2025 · CGPA 8.0</div>
-          </div>
+          <div class="edu-degree">Bachelor of Technology, Computer Science and Engineering</div>
+          <div class="edu-meta">Chalapathi Institute of Technology, Nov 2021 to May 2025, CGPA 8.0</div>
         </div>
-        <div>
+        <div class="cred">
           <h3>Certifications</h3>
           <ul class="cert-list">
             <li><span>Salesforce Developer</span><span>Smart Internz</span></li>
@@ -514,18 +532,17 @@
   <section id="contact">
     <div class="wrap">
       <div class="section-head">
-        <h2>Contact</h2>
-        <p>Open to conversations about frontend engineering, real-time systems and interactive product work.</p>
+        <h2>Let's work together</h2>
+        <p>Hiring for a UI/UX or frontend role? Send me a message, or look through my design files on Behance first.</p>
       </div>
-      <div class="contact-grid">
-        <div class="contact-list">
-          <a href="mailto:bhavanichilukoti43@gmail.com"><span>Email</span><span>bhavanichilukoti43@gmail.com</span></a>
-          <a href="tel:+917842611309"><span>Phone</span><span>+91 78426 11309</span></a>
-          <a href="https://www.linkedin.com/in/bhavani-chilukoti-80124a293/" target="_blank" rel="noopener"><span>LinkedIn</span><span>bhavani-chilukoti</span></a>
-          <a href="https://github.com/chilukotibhavani" target="_blank" rel="noopener"><span>GitHub</span><span>chilukotibhavani</span></a>
-          <a href="https://chilukotibhavani.github.io/My_Portfolio/" target="_blank" rel="noopener"><span>Website</span><span>chilukotibhavani.github.io</span></a>
-          <a href="https://linktr.ee/bhavani_ch" target="_blank" rel="noopener"><span>Linktree</span><span>bhavani_ch</span></a>
-        </div>
+      <div class="contact-list">
+        <a class="primary" href="https://www.behance.net/YOUR-USERNAME" target="_blank" rel="noopener"><span>Behance</span><span>View my design portfolio</span></a>
+        <a href="mailto:bhavanichilukoti43@gmail.com"><span>Email</span><span>bhavanichilukoti43@gmail.com</span></a>
+        <a href="tel:+917842611309"><span>Phone</span><span>+91 78426 11309</span></a>
+        <a href="https://www.linkedin.com/in/bhavani-chilukoti-80124a293/" target="_blank" rel="noopener"><span>LinkedIn</span><span>bhavani-chilukoti</span></a>
+        <a href="https://github.com/chilukotibhavani" target="_blank" rel="noopener"><span>GitHub</span><span>chilukotibhavani</span></a>
+        <a href="https://chilukotibhavani.github.io/My_Portfolio/" target="_blank" rel="noopener"><span>Website</span><span>chilukotibhavani.github.io</span></a>
+        <a href="https://linktr.ee/bhavani_ch" target="_blank" rel="noopener"><span>Linktree</span><span>bhavani_ch</span></a>
       </div>
     </div>
   </section>
@@ -533,21 +550,23 @@
 </main>
 
 <footer>
-  <span>© 2026 Bhavani Chilukoti</span>
-  <span>Built with React, .NET &amp; Blazor in mind</span>
+  <div class="in">
+    <span>© 2026 Bhavani Chilukoti</span>
+    <span>Designed in Figma, built with HTML and CSS</span>
+  </div>
 </footer>
 
 <script>
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
-  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-
-  document.querySelectorAll('.tick').forEach(t => {
-    t.addEventListener('click', () => {
-      document.querySelector(t.dataset.target)?.scrollIntoView({behavior:'smooth', block:'start'});
-    });
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
   });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
 
   const sections = document.querySelectorAll('main section[id]');
   const navA = document.querySelectorAll('.nav-links a');
