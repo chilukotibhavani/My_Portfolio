@@ -58,44 +58,63 @@
   }
 
   /* ---------- Hero: the headline sits on a design canvas ---------- */
-  .hero{padding:96px 24px 40px;}
+  .hero{padding:80px 24px 40px;}
   .canvas{
     max-width:var(--maxw);margin:0 auto;position:relative;
     background:
-      radial-gradient(circle at 1px 1px,#C9CCE0 1px,transparent 1.4px) 0 0/24px 24px;
-    border:1px solid var(--line);border-radius:18px;
-    padding:72px 56px 64px;
+      radial-gradient(circle at 1px 1px,#C9CCE0 1px,transparent 1.4px) 0 0/24px 24px,
+      #F8F8FC;
+    border:1px solid var(--line);border-radius:20px;
+    padding:76px 48px 56px;
+    box-shadow:0 24px 60px -30px rgba(28,27,51,.25);
   }
-  .frame-name{position:absolute;top:18px;left:56px;font-size:.82rem;color:var(--ink-soft);}
+  .canvas-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:44px;align-items:start;}
+  .frame-name{position:absolute;top:20px;left:48px;font-size:.82rem;color:var(--ink-soft);display:flex;align-items:center;gap:8px;}
+  .frame-name::before{content:"";width:10px;height:10px;border:2px solid var(--ink-soft);border-radius:2px;}
   .selection{
-    position:relative;display:inline-block;max-width:860px;
+    position:relative;display:inline-block;max-width:760px;
     padding:20px 28px 24px;
-    border:2px solid var(--blue);
-    animation:select .7s .2s both cubic-bezier(.2,.8,.2,1);
+    border:2px solid var(--blue);background:rgba(79,70,255,.04);
+    animation:select .6s .15s both cubic-bezier(.2,.8,.2,1);
   }
   .selection .h{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--blue);}
   .h.tl{top:-7px;left:-7px;}.h.tr{top:-7px;right:-7px;}.h.bl{bottom:-7px;left:-7px;}.h.br{bottom:-7px;right:-7px;}
   .selection .size-tag{
-    position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);
-    background:var(--blue);color:#fff;font-size:.78rem;padding:3px 10px;border-radius:5px;white-space:nowrap;
+    position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);
+    background:var(--blue);color:#fff;font-size:.8rem;font-weight:500;padding:4px 12px;border-radius:6px;white-space:nowrap;line-height:1.4;
   }
-  @keyframes select{from{clip-path:inset(0 100% 100% 0);opacity:0;}to{clip-path:inset(-20px);opacity:1;}}
-  .hero h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:800;}
-  .hero-sub{max-width:560px;color:var(--ink-soft);font-size:1.12rem;margin-top:56px;}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;}
-  .btn{font-weight:700;font-size:.97rem;padding:13px 24px;border-radius:10px;border:2px solid var(--ink);transition:background .15s,color .15s,border-color .15s;display:inline-block;}
-  .btn-solid{background:var(--ink);color:#fff;}
-  .btn-solid:hover{background:var(--blue);border-color:var(--blue);}
-  .btn-line:hover{background:var(--ink);color:#fff;}
-  .cursor-tag{
-    position:absolute;right:56px;bottom:48px;display:flex;align-items:flex-start;gap:4px;
-  }
+  .selection .cursor-tag{position:absolute;right:-30px;bottom:-62px;display:flex;align-items:flex-start;gap:2px;}
   .cursor-tag svg{width:22px;height:22px;fill:var(--coral);}
-  .cursor-tag span{background:var(--coral);color:#fff;font-size:.82rem;font-weight:500;padding:4px 12px;border-radius:0 10px 10px 10px;margin-top:14px;}
-  @media (max-width:860px){
-    .canvas{padding:64px 22px 40px;}
+  .cursor-tag span{background:var(--coral);color:#fff;font-size:.8rem;font-weight:500;padding:4px 12px;border-radius:0 10px 10px 10px;margin-top:14px;white-space:nowrap;line-height:1.4;}
+  @keyframes select{from{opacity:0;transform:scale(.97);}to{opacity:1;transform:none;}}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:800;}
+  .hero-sub{max-width:540px;color:var(--ink-soft);font-size:1.12rem;margin-top:72px;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;}
+  .btn{font-weight:700;font-size:1rem;padding:15px 28px;border-radius:12px;border:2px solid var(--ink);transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s;display:inline-block;line-height:1.2;}
+  .btn-solid{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 24px -8px rgba(79,70,255,.55);}
+  .btn-solid:hover{background:#3A31E6;border-color:#3A31E6;transform:translateY(-2px);}
+  .btn-line{background:#fff;color:var(--ink);}
+  .btn-line:hover{background:var(--ink);color:#fff;transform:translateY(-2px);}
+
+  /* design-token panel, like a Figma inspector */
+  .spec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:18px;box-shadow:0 12px 30px -18px rgba(28,27,51,.3);}
+  .spec h4{font-size:.8rem;font-weight:700;color:var(--ink-soft);margin-bottom:10px;}
+  .swatches{display:flex;gap:8px;}
+  .swatches i{width:100%;aspect-ratio:1;border-radius:8px;border:1px solid rgba(28,27,51,.08);display:block;}
+  .type-sample{display:flex;align-items:baseline;gap:12px;}
+  .type-sample b{font-family:'Bricolage Grotesque';font-size:2.4rem;font-weight:800;line-height:1;}
+  .type-sample span{font-size:.82rem;color:var(--ink-soft);line-height:1.35;}
+  .comp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .comp .c-btn{background:var(--blue);color:#fff;font-size:.82rem;font-weight:700;padding:8px 14px;border-radius:8px;}
+  .comp .c-input{flex:1;min-width:80px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--paper);}
+  .comp .c-toggle{width:36px;height:20px;border-radius:999px;background:var(--blue);position:relative;}
+  .comp .c-toggle::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;}
+  @media (max-width:900px){
+    .canvas{padding:68px 22px 40px;}
     .frame-name{left:22px;}
-    .cursor-tag{position:static;margin-top:28px;}
+    .canvas-grid{grid-template-columns:1fr;gap:36px;}
+    .selection .cursor-tag{display:none;}
+    .hero-sub{margin-top:60px;}
   }
 
   .facts{max-width:var(--maxw);margin:28px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
@@ -253,20 +272,40 @@
   <section class="hero">
     <div class="canvas">
       <div class="frame-name">Hero / Desktop</div>
-      <div class="selection">
-        <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
-        <h1>I design interfaces, then build them in code.</h1>
-        <span class="size-tag">UI/UX developer</span>
-      </div>
-      <p class="hero-sub">I'm Bhavani. I move features from a Figma frame to a shipped product in React, Blazor and Svelte, with a focus on interactive learning tools, animation editors and classroom games.</p>
-      <div class="hero-cta">
-        <!-- Replace YOUR-USERNAME with your real Behance username -->
-        <a href="https://www.behance.net/YOUR-USERNAME" target="_blank" rel="noopener" class="btn btn-solid">View my Behance</a>
-        <a href="#work" class="btn btn-line">See selected work</a>
-      </div>
-      <div class="cursor-tag" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-2 7z"/></svg>
-        <span>Bengaluru, India</span>
+      <div class="canvas-grid">
+        <div>
+          <div class="selection">
+            <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
+            <h1>I design interfaces, then build them in code.</h1>
+            <span class="size-tag">UI/UX developer</span>
+            <div class="cursor-tag" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-2 7z"/></svg>
+              <span>Bengaluru, India</span>
+            </div>
+          </div>
+          <p class="hero-sub">I'm Bhavani. I move features from a Figma frame to a shipped product in React, Blazor and Svelte, with a focus on interactive learning tools, animation editors and classroom games.</p>
+          <div class="hero-cta">
+            <!-- Replace YOUR-USERNAME with your real Behance username -->
+            <a href="https://www.behance.net/YOUR-USERNAME" target="_blank" rel="noopener" class="btn btn-solid">View my Behance</a>
+            <a href="#work" class="btn btn-line">See selected work</a>
+          </div>
+        </div>
+        <aside class="spec" aria-hidden="true">
+          <div>
+            <h4>Colors</h4>
+            <div class="swatches">
+              <i style="background:#4F46FF"></i><i style="background:#FF6A55"></i><i style="background:#1C1B33"></i><i style="background:#E7E6FF"></i><i style="background:#F2F3F8"></i>
+            </div>
+          </div>
+          <div>
+            <h4>Typography</h4>
+            <div class="type-sample"><b>Aa</b><span>Bricolage Grotesque<br>DM Sans</span></div>
+          </div>
+          <div>
+            <h4>Components</h4>
+            <div class="comp"><span class="c-btn">Button</span><span class="c-input"></span><span class="c-toggle"></span></div>
+          </div>
+        </aside>
       </div>
     </div>
 
